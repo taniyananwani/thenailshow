@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { useToast } from "@/hooks/use-toast"
 import { db, type NailDesign, type SiteSettings, type AboutContent, type Service } from "@/lib/database"
+import { RealtimeTest } from "@/components/realtime-test"
 import {
   Plus,
   Edit,
@@ -42,6 +43,7 @@ import {
   Phone,
   Calendar,
   Sparkles,
+  Zap,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -599,7 +601,7 @@ export default function AdminDashboard() {
 
         {/* Main Content Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 bg-white/90 backdrop-blur-sm">
+          <TabsList className="grid w-full grid-cols-6 bg-white/90 backdrop-blur-sm">
             <TabsTrigger value="designs" className="flex items-center space-x-2">
               <Sparkles className="w-4 h-4" />
               <span>Designs</span>
@@ -619,6 +621,10 @@ export default function AdminDashboard() {
             <TabsTrigger value="settings" className="flex items-center space-x-2">
               <Settings className="w-4 h-4" />
               <span>Settings</span>
+            </TabsTrigger>
+            <TabsTrigger value="test" className="flex items-center space-x-2">
+              <Zap className="w-4 h-4" />
+              <span>Test</span>
             </TabsTrigger>
           </TabsList>
 
@@ -1538,6 +1544,21 @@ export default function AdminDashboard() {
                 </CardContent>
               </Card>
             )}
+          </TabsContent>
+
+          {/* Test Tab */}
+          <TabsContent value="test" className="space-y-6">
+            <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-2xl font-bold text-rose-900">Real-time Testing</CardTitle>
+                <p className="text-rose-600">Test database connectivity and real-time updates functionality</p>
+              </CardHeader>
+              <CardContent>
+                <div className="flex justify-center">
+                  <RealtimeTest />
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
       </div>

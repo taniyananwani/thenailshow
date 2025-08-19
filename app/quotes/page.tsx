@@ -316,6 +316,13 @@ export default function QuotesPage() {
             </Button>
           </div>
         </div>
+
+        {/* Inspirational Quotes Section */}
+        <div className="container mx-auto p-4 mt-8">
+          <h1 className="text-2xl font-bold mb-4">Inspirational Quotes</h1>
+          <p>Find inspiration from famous authors and literary figures.</p>
+          {/* Add inspirational quotes here */}
+        </div>
       </div>
     </div>
   )

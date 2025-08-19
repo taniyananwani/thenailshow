@@ -121,92 +121,84 @@ export default function AuthorsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-amber-900 mb-4">Author Spotlights</h1>
-          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-            Meet the brilliant minds behind your favorite books. Discover bios, signature quotes, and fascinating trivia
-            about classic and contemporary writers from around the world.
-          </p>
+    <div className="container mx-auto p-4">
+      <h1 className="text-2xl font-bold mb-4">Featured Authors</h1>
+      <p>Learn more about the authors whose works we celebrate.</p>
+
+      {/* Filters */}
+      <div className="bg-white rounded-xl shadow-lg border border-amber-200 p-6 mb-8">
+        <div className="flex items-center gap-4 mb-4">
+          <Filter className="w-5 h-5 text-amber-600" />
+          <h2 className="text-lg font-semibold text-amber-800">Discover Authors</h2>
         </div>
 
-        {/* Filters */}
-        <div className="bg-white rounded-xl shadow-lg border border-amber-200 p-6 mb-8">
-          <div className="flex items-center gap-4 mb-4">
-            <Filter className="w-5 h-5 text-amber-600" />
-            <h2 className="text-lg font-semibold text-amber-800">Discover Authors</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="relative">
+            <Search className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+            <Input
+              placeholder="Search authors, works..."
+              value={searchTerm}
+              onChange={(e) => handleSearch(e.target.value)}
+              className="pl-10 border-amber-300 focus:border-amber-500 focus:ring-amber-500"
+            />
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-              <Input
-                placeholder="Search authors, works..."
-                value={searchTerm}
-                onChange={(e) => handleSearch(e.target.value)}
-                className="pl-10 border-amber-300 focus:border-amber-500 focus:ring-amber-500"
-              />
-            </div>
+          <Select
+            value={regionFilter}
+            onValueChange={(value) => {
+              setRegionFilter(value)
+              filterAuthors(searchTerm, value, genreFilter, languageFilter)
+            }}
+          >
+            <SelectTrigger className="border-amber-300 focus:border-amber-500 focus:ring-amber-500">
+              <SelectValue placeholder="Region" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Regions</SelectItem>
+              <SelectItem value="India">India</SelectItem>
+              <SelectItem value="UK">UK</SelectItem>
+              <SelectItem value="USA">USA</SelectItem>
+              <SelectItem value="भारत">भारत</SelectItem>
+            </SelectContent>
+          </Select>
 
-            <Select
-              value={regionFilter}
-              onValueChange={(value) => {
-                setRegionFilter(value)
-                filterAuthors(searchTerm, value, genreFilter, languageFilter)
-              }}
-            >
-              <SelectTrigger className="border-amber-300 focus:border-amber-500 focus:ring-amber-500">
-                <SelectValue placeholder="Region" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Regions</SelectItem>
-                <SelectItem value="India">India</SelectItem>
-                <SelectItem value="UK">UK</SelectItem>
-                <SelectItem value="USA">USA</SelectItem>
-                <SelectItem value="भारत">भारत</SelectItem>
-              </SelectContent>
-            </Select>
+          <Select
+            value={genreFilter}
+            onValueChange={(value) => {
+              setGenreFilter(value)
+              filterAuthors(searchTerm, regionFilter, value, languageFilter)
+            }}
+          >
+            <SelectTrigger className="border-amber-300 focus:border-amber-500 focus:ring-amber-500">
+              <SelectValue placeholder="Genre" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Genres</SelectItem>
+              <SelectItem value="Literary Fiction">Literary Fiction</SelectItem>
+              <SelectItem value="Classic">Classic</SelectItem>
+              <SelectItem value="Magical Realism">Magical Realism</SelectItem>
+              <SelectItem value="Poetry">Poetry</SelectItem>
+              <SelectItem value="Mythological Fiction">Mythological Fiction</SelectItem>
+              <SelectItem value="Satire">Satire</SelectItem>
+            </SelectContent>
+          </Select>
 
-            <Select
-              value={genreFilter}
-              onValueChange={(value) => {
-                setGenreFilter(value)
-                filterAuthors(searchTerm, regionFilter, value, languageFilter)
-              }}
-            >
-              <SelectTrigger className="border-amber-300 focus:border-amber-500 focus:ring-amber-500">
-                <SelectValue placeholder="Genre" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Genres</SelectItem>
-                <SelectItem value="Literary Fiction">Literary Fiction</SelectItem>
-                <SelectItem value="Classic">Classic</SelectItem>
-                <SelectItem value="Magical Realism">Magical Realism</SelectItem>
-                <SelectItem value="Poetry">Poetry</SelectItem>
-                <SelectItem value="Mythological Fiction">Mythological Fiction</SelectItem>
-                <SelectItem value="Satire">Satire</SelectItem>
-              </SelectContent>
-            </Select>
-
-            <Select
-              value={languageFilter}
-              onValueChange={(value) => {
-                setLanguageFilter(value)
-                filterAuthors(searchTerm, regionFilter, genreFilter, value)
-              }}
-            >
-              <SelectTrigger className="border-amber-300 focus:border-amber-500 focus:ring-amber-500">
-                <SelectValue placeholder="Language" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Languages</SelectItem>
-                <SelectItem value="English">English</SelectItem>
-                <SelectItem value="Hindi">Hindi</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          <Select
+            value={languageFilter}
+            onValueChange={(value) => {
+              setLanguageFilter(value)
+              filterAuthors(searchTerm, regionFilter, genreFilter, value)
+            }}
+          >
+            <SelectTrigger className="border-amber-300 focus:border-amber-500 focus:ring-amber-500">
+              <SelectValue placeholder="Language" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Languages</SelectItem>
+              <SelectItem value="English">English</SelectItem>
+              <SelectItem value="Hindi">Hindi</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         {/* Authors Grid */}

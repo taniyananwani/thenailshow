@@ -1,4 +1,5 @@
 "use client"
+
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
@@ -82,10 +83,10 @@ export default function GalleryPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-cream-50">
-        <div className="animate-pulse">
-          <div className="max-w-6xl mx-auto px-4 py-8">
+        <div className="max-w-6xl mx-auto px-4 py-8">
+          <div className="animate-pulse">
             <div className="h-32 bg-white/50 rounded-3xl mb-8"></div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {[...Array(9)].map((_, i) => (
                 <div key={i} className="h-80 bg-white/50 rounded-3xl"></div>
               ))}

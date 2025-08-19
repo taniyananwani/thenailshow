@@ -1,8 +1,8 @@
 "use client"
 
-import type React from "react"
-
 import { useState } from "react"
+
+import type React from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -77,16 +77,9 @@ export default function PromotePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-purple-50 to-green-50">
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-amber-900 mb-4">Promote With Us</h1>
-          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-            Join our literary community! Whether you're an author, publisher, or bookish creator, let's collaborate to
-            bring amazing stories to our readers.
-          </p>
-        </div>
-
+      <div className="container mx-auto p-4">
+        <h1 className="text-2xl font-bold mb-4">Promote Your Work</h1>
+        <p>This is the page where authors can promote their books and literary content.</p>
         {/* Collaboration Types */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card className="bg-white border-amber-200 text-center shadow-md hover:shadow-xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 rounded-xl">
